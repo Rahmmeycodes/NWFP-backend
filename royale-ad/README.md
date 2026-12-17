@@ -1,7 +1,8 @@
 # Royale Comfort Suites — 20s social ad
 
 Remotion (React + TypeScript). 1080x1920 and 1080x1080, 30fps, 600 frames.
-Renders **silent** by design — no music track was supplied.
+Renders **silent** — no music track was supplied. Audio support is built
+and tested; see "Add music" below, it is a one-line change.
 
 ## Commands
 
@@ -34,8 +35,11 @@ else for a new version.
 - Change a number or address -> `BRANCHES`
 - Swap a photo -> `PHOTOS` (files live in `public/photos/`)
 - Retime a scene -> `SCENES` (values are frames; 30 = 1 second)
-- Add music -> drop the file in `public/audio/`, set `AUDIO_TRACK`,
-  then add `<Audio src={staticFile(AUDIO_TRACK)} />` in `src/Ad.tsx`
+- Add music -> drop the file in `public/audio/` and set `AUDIO_TRACK`
+  in `src/config.ts`. That is the only change needed; the player, the
+  start offset (`AUDIO_START_SECONDS`), the level (`AUDIO_VOLUME`) and
+  the 1.5s fade-out (`AUDIO_FADE_OUT_FRAMES`) are already wired up in
+  `src/Ad.tsx` and have been tested.
 
 **If you change `PHOTOS.rooms`, change `COPY.roomCaptions` to match.**
 They are paired by index: a `baale/*` photo must line up with 'Alakuko'

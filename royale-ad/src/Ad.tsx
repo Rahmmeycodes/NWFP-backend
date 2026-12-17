@@ -1,8 +1,10 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Audio,
   Sequence,
   interpolate,
+  staticFile,
   useCurrentFrame,
   Easing,
 } from 'remotion';
@@ -17,6 +19,12 @@ import {
   SCENES,
   CTA_SETTLE_FRAME,
   AMENITIES_CONTENT_FRAMES,
+  AUDIO_TRACK,
+  AUDIO_START_SECONDS,
+  AUDIO_FADE_OUT_FRAMES,
+  AUDIO_VOLUME,
+  DURATION_FRAMES,
+  FPS,
 } from './config';
 import {LAYOUTS, Format, Layout} from './layout';
 import {Photo, Scrim, Vignette} from './components/Photo';
@@ -632,6 +640,23 @@ export const Ad: React.FC<{format: Format}> = ({format}) => {
   const L = LAYOUTS[format];
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.charcoal}}>
+      {/* Music bed, if one has been supplied. Fades out over the CTA hold so
+          the ad never ends on a hard cut. */}
+      {AUDIO_TRACK ? (
+        <Audio
+          src={staticFile(AUDIO_TRACK)}
+          trimBefore={Math.round(AUDIO_START_SECONDS * FPS)}
+          volume={(f) =>
+            AUDIO_VOLUME *
+            interpolate(
+              f,
+              [DURATION_FRAMES - AUDIO_FADE_OUT_FRAMES, DURATION_FRAMES - 1],
+              [1, 0],
+              {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+            )
+          }
+        />
+      ) : null}
       <Sequence from={SCENES.hook.from} durationInFrames={SCENES.hook.duration}>
         <Hook L={L} />
       </Sequence>

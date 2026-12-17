@@ -143,6 +143,16 @@ export const AMENITIES_CONTENT_FRAMES = 150;
 export const CTA_SETTLE_FRAME = 36; // 1.2s into the CTA => 2.8s static hold
 
 /* ---------- AUDIO ----------
-   No track was supplied, so the ad renders silent by design.
-   [EDIT] Drop a file in public/audio/ and set the path here. */
+   [EDIT] Drop an .mp3/.wav in public/audio/ and set the path here, e.g.
+   'audio/bed.mp3'. Leave it null and the ad renders silent.
+   The wiring in Ad.tsx is already in place: set this and re-render. */
 export const AUDIO_TRACK: string | null = null;
+
+/** Seconds to skip at the head of the track (to start on a downbeat). */
+export const AUDIO_START_SECONDS = 0;
+
+/** Length of the fade-out at the end, in frames. 45 = 1.5s. */
+export const AUDIO_FADE_OUT_FRAMES = 45;
+
+/** Overall level, 0-1. */
+export const AUDIO_VOLUME = 0.85;
