@@ -1,0 +1,23 @@
+{
+  "name": "royale-comfort-suites-ad",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "remotion studio",
+    "render:vertical": "remotion render AdVertical out/royale-vertical.mp4",
+    "render:square": "remotion render AdSquare out/royale-square.mp4",
+    "render:cover": "remotion still AdVertical out/royale-cover.png --frame=20"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.420",
+    "@remotion/bundler": "4.0.420",
+    "@remotion/renderer": "4.0.420",
+    "remotion": "4.0.420",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.7.2"
+  }
+}
